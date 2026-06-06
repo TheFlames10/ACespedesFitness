@@ -8,6 +8,7 @@ import TestimonialCard from '@/components/TestimonialCard'
 import SplitText from '@/components/SplitText'
 import CountUp from '@/components/CountUp'
 import PremiumButton from '@/components/PremiumButton'
+import ManifestoBand from '@/components/ManifestoBand'
 
 const stats = [
   { value: 200, suffix: '+', label: 'Clients Coached', decimals: 0 },
@@ -129,15 +130,15 @@ export default function HomePage() {
 
               <SplitText
                 text="No fads. No shortcuts."
-                className="font-display text-5xl md:text-6xl font-light text-[#1a1a1a] leading-tight mb-2"
+                className="font-display text-5xl md:text-6xl font-light leading-tight"
                 delay={0.1}
-                stagger={0.07}
+                stagger={0.08}
               />
               <SplitText
                 text="Just results."
-                className="font-display text-5xl md:text-6xl font-light italic text-stone-400 leading-tight mb-10"
-                delay={0.45}
-                stagger={0.09}
+                className="font-display text-5xl md:text-6xl font-light italic text-stone-400 leading-tight"
+                delay={0.2}
+                stagger={0.1}
               />
 
               <motion.p
@@ -145,11 +146,10 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-stone-500 leading-relaxed mb-6 font-light"
+                className="text-stone-500 leading-relaxed mt-8 mb-4 font-light"
               >
-                Meridian Coaching was built on a simple belief: every person deserves a plan built
-                around their life, not the other way around. I combine evidence-based training with
-                deep behavioral coaching to create lasting change.
+                Every program is built from scratch around you — your schedule, your history, your
+                goals. Not a template with your name on it.
               </motion.p>
               <motion.p
                 initial={{ opacity: 0, y: 15 }}
@@ -235,33 +235,7 @@ export default function HomePage() {
       </section>
 
       {/* ── MANIFESTO BAND ── */}
-      <section className="bg-[#0d0d0d] py-28 md:py-40 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="flex items-center gap-4 mb-12"
-          >
-            <div className="w-8 h-px bg-stone-700" />
-            <span className="text-[10px] tracking-[0.4em] uppercase text-stone-600 font-light">
-              The Standard
-            </span>
-          </motion.div>
-          <SplitText
-            text="Excuses don't build muscle."
-            className="font-display text-5xl md:text-7xl lg:text-8xl font-light text-stone-100 leading-tight block"
-            delay={0}
-            stagger={0.06}
-          />
-          <SplitText
-            text="Consistency does."
-            className="font-display text-5xl md:text-7xl lg:text-8xl font-light italic text-stone-500 leading-tight block mt-2"
-            delay={0.35}
-            stagger={0.07}
-          />
-        </div>
-      </section>
+      <ManifestoBand />
 
       {/* ── TESTIMONIALS PREVIEW ── */}
       <section className="py-28 md:py-40">
@@ -281,13 +255,13 @@ export default function HomePage() {
             </motion.div>
             <SplitText
               text="Real people. Real results."
-              className="font-display text-5xl md:text-6xl font-light"
+              className="font-display text-5xl md:text-6xl font-light leading-tight"
               delay={0}
-              stagger={0.06}
+              stagger={0.08}
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {previewTestimonials.map((t, i) => (
               <TestimonialCard key={t.name} {...t} index={i} />
             ))}
@@ -297,51 +271,51 @@ export default function HomePage() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-center"
+            transition={{ delay: 0.3 }}
+            className="mt-14 text-center"
           >
             <Link
               href="/testimonials"
-              className="group inline-flex items-center gap-2 text-sm tracking-wider text-stone-500 hover:text-[#1a1a1a] transition-colors duration-300 border-b border-stone-300 pb-0.5"
+              className="group inline-flex items-center gap-2 text-sm tracking-wider text-stone-500 hover:text-[#1a1a1a] transition-colors duration-200"
             >
-              Read all testimonials
+              Read all stories
               <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
             </Link>
           </motion.div>
         </div>
       </section>
 
-      {/* ── CTA BAND ── */}
-      <section className="bg-[#0d0d0d] py-32 relative overflow-hidden">
-        {/* Subtle radial glow */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse 80% 50% at 50% 100%, rgba(255,255,255,0.04) 0%, transparent 70%)',
-          }}
-        />
-        <div className="relative max-w-4xl mx-auto px-6 lg:px-10 text-center">
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-[10px] tracking-[0.4em] uppercase text-stone-600 mb-8 font-light"
-          >
-            Ready to Begin?
-          </motion.p>
+      {/* ── FINAL CTA ── */}
+      <section className="bg-stone-100 py-28 md:py-40">
+        <div className="max-w-4xl mx-auto px-6 lg:px-10 text-center">
           <SplitText
-            text="Your transformation starts with one call."
-            className="font-display text-5xl md:text-6xl lg:text-7xl font-light text-stone-100 leading-tight mb-12"
-            delay={0.05}
-            stagger={0.05}
+            text="Ready to start?"
+            className="font-display text-6xl md:text-7xl font-light leading-none mb-8"
+            delay={0}
+            stagger={0.08}
           />
-          <motion.div
+          <motion.p
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.5 }}
+            transition={{ delay: 0.3 }}
+            className="text-stone-500 font-light text-lg mb-12 max-w-lg mx-auto leading-relaxed"
           >
-            <PremiumButton href="/contact#calendly" variant="light" className="text-base px-10 py-5">
-              Book Your Free Discovery Call
+            Book a free 30-minute discovery call. No pressure — just a conversation
+            about where you are and where you want to go.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.5 }}
+            className="flex flex-wrap gap-4 justify-center"
+          >
+            <PremiumButton href="/contact#calendly" variant="dark">
+              Book a Free Call
+            </PremiumButton>
+            <PremiumButton href="/services" variant="outline">
+              View Services
             </PremiumButton>
           </motion.div>
         </div>
