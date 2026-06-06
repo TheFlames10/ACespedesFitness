@@ -1,7 +1,6 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import Link from 'next/link'
 import TestimonialCard from '@/components/TestimonialCard'
 import PremiumButton from '@/components/PremiumButton'
 
@@ -66,7 +65,7 @@ const stats = [
 export default function TestimonialsClient() {
   return (
     <div className="pt-20">
-      {/* Hero */}
+      {/* Hero — text-[2.75rem] on mobile keeps multi-line heading from overflowing at 375px */}
       <section className="py-24 md:py-36 bg-[#1a1a1a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <motion.p
@@ -80,14 +79,15 @@ export default function TestimonialsClient() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-6xl md:text-8xl font-light text-stone-100 leading-none max-w-3xl"
+            className="font-display text-[2.75rem] md:text-8xl font-light text-stone-100 leading-none max-w-3xl"
           >
             The proof is in
             <br />
             the <em className="italic">people.</em>
           </motion.h1>
 
-          <div className="mt-20 grid grid-cols-1 sm:grid-cols-3 gap-12 border-t border-stone-800 pt-12">
+          {/* Stats — stack to 1 col on very small mobile, 3 on sm+ */}
+          <div className="mt-16 md:mt-20 grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12 border-t border-stone-800 pt-10 md:pt-12">
             {stats.map((s, i) => (
               <motion.div
                 key={s.label}
@@ -95,7 +95,9 @@ export default function TestimonialsClient() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 + i * 0.1 }}
               >
-                <p className="font-display text-6xl font-light text-stone-100 mb-2">{s.value}</p>
+                <p className="font-display text-5xl md:text-6xl font-light text-stone-100 mb-2">
+                  {s.value}
+                </p>
                 <p className="text-sm text-stone-500 font-light leading-relaxed">{s.label}</p>
               </motion.div>
             ))}
@@ -103,12 +105,24 @@ export default function TestimonialsClient() {
         </div>
       </section>
 
-      {/* Testimonials Grid */}
+      {/* Testimonials Grid
+          - On mobile: plain flex column so space-y works correctly without masonry quirks
+          - On md+: CSS columns (masonry-style)
+          - Each card is wrapped in mb-6 so gap is consistent in both layouts
+      */}
       <section className="py-28 md:py-36">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+          {/* Mobile: single column flex stack */}
+          <div className="flex flex-col gap-6 md:hidden">
             {testimonials.map((t, i) => (
-              <div key={t.name} className="break-inside-avoid">
+              <TestimonialCard key={t.name} {...t} index={i} />
+            ))}
+          </div>
+
+          {/* md+: CSS multi-column masonry */}
+          <div className="hidden md:block columns-2 lg:columns-3 gap-6">
+            {testimonials.map((t, i) => (
+              <div key={t.name} className="break-inside-avoid mb-6">
                 <TestimonialCard {...t} index={i} />
               </div>
             ))}
@@ -132,9 +146,15 @@ export default function TestimonialsClient() {
           <p className="text-stone-500 font-light mb-10 text-lg max-w-xl mx-auto">
             Every transformation above started with a single call.
           </p>
-          <PremiumButton href="/contact#calendly" variant="dark">
-            Book a Free Call
-          </PremiumButton>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <PremiumButton
+              href="/contact#calendly"
+              variant="dark"
+              className="w-full sm:w-auto justify-center"
+            >
+              Book a Free Call
+            </PremiumButton>
+          </div>
         </div>
       </section>
     </div>

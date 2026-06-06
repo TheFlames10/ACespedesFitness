@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import ServiceCard from '@/components/ServiceCard'
+import PremiumButton from '@/components/PremiumButton'
 
 const services = [
   {
@@ -87,7 +88,7 @@ const faqs = [
 export default function ServicesClient() {
   return (
     <div className="pt-20">
-      {/* Hero */}
+      {/* Hero — text-[2.75rem] on mobile prevents overflow at 375px */}
       <section className="py-24 md:py-36 bg-stone-100">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <motion.p
@@ -101,7 +102,7 @@ export default function ServicesClient() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-6xl md:text-8xl font-light leading-none max-w-3xl"
+            className="font-display text-[2.75rem] md:text-8xl font-light leading-none max-w-3xl"
           >
             Choose the
             <br />
@@ -135,9 +136,7 @@ export default function ServicesClient() {
             <p className="text-[10px] tracking-[0.4em] uppercase text-stone-400 mb-4 font-light">
               Enhancements
             </p>
-            <h2 className="font-display text-4xl md:text-5xl font-light">
-              Add-on services
-            </h2>
+            <h2 className="font-display text-4xl md:text-5xl font-light">Add-on services</h2>
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-stone-200">
@@ -175,9 +174,7 @@ export default function ServicesClient() {
             <p className="text-[10px] tracking-[0.4em] uppercase text-stone-400 mb-4 font-light">
               Common Questions
             </p>
-            <h2 className="font-display text-4xl md:text-5xl font-light">
-              Before you reach out.
-            </h2>
+            <h2 className="font-display text-4xl md:text-5xl font-light">Before you reach out.</h2>
           </motion.div>
 
           <div className="space-y-0 border-t border-stone-200">
@@ -217,14 +214,15 @@ export default function ServicesClient() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
           >
-            <Link
+            <PremiumButton
               href="/contact#calendly"
-              className="inline-flex items-center gap-3 px-10 py-4 bg-stone-100 text-[#1a1a1a] text-sm tracking-wider hover:bg-white transition-colors duration-200 group"
+              variant="light"
+              className="w-full sm:w-auto justify-center"
             >
               Book a Free Call
-              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </Link>
+            </PremiumButton>
           </motion.div>
         </div>
       </section>

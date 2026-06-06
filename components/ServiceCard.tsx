@@ -35,7 +35,6 @@ export default function ServiceCard({
     const y = e.clientY - rect.top
     const cx = rect.width / 2
     const cy = rect.height / 2
-    // Max ±8 degrees
     const rotateX = ((y - cy) / cy) * -8
     const rotateY = ((x - cx) / cx) * 8
     setTilt({ x: rotateX, y: rotateY })
@@ -75,7 +74,9 @@ export default function ServiceCard({
             ? 'bg-[#1a1a1a] text-stone-100 border-stone-800'
             : 'bg-white border-stone-200'
         }`}
-        style={{ transformStyle: 'preserve-3d', willChange: 'transform' }}
+        // Only promote to its own compositor layer while actively hovered — avoids
+        // unnecessary GPU layers on mobile where every layer costs memory.
+        style={{ transformStyle: 'preserve-3d', willChange: isHovered ? 'transform' : 'auto' }}
       >
         {/* Subtle glare that follows tilt */}
         {isHovered && (

@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import ContactForm from '@/components/ContactForm'
 import CalendlyEmbed from '@/components/CalendlyEmbed'
+import PremiumButton from '@/components/PremiumButton'
 
 const contactDetails = [
   { label: 'Email', value: 'hello@meridiancoaching.com', href: 'mailto:hello@meridiancoaching.com' },
@@ -14,7 +15,7 @@ const contactDetails = [
 export default function ContactClient() {
   return (
     <div className="pt-20">
-      {/* Header */}
+      {/* Header — text-[2.75rem] on mobile prevents overflow at 375px */}
       <section className="py-24 md:py-36 bg-stone-100">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <motion.p
@@ -28,7 +29,7 @@ export default function ContactClient() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-6xl md:text-8xl font-light leading-none max-w-3xl"
+            className="font-display text-[2.75rem] md:text-8xl font-light leading-none max-w-3xl"
           >
             Let&apos;s start a
             <br />
@@ -40,6 +41,7 @@ export default function ContactClient() {
       {/* Contact Form + Info */}
       <section className="py-28 md:py-36">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          {/* On mobile: form stacks above contact details naturally via grid-cols-1 */}
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-16 lg:gap-24">
             {/* Form */}
             <motion.div
@@ -84,7 +86,9 @@ export default function ContactClient() {
                         {detail.value}
                       </a>
                     ) : (
-                      <span className="text-sm text-[#1a1a1a] font-light text-right">{detail.value}</span>
+                      <span className="text-sm text-[#1a1a1a] font-light text-right">
+                        {detail.value}
+                      </span>
                     )}
                   </div>
                 ))}
@@ -94,9 +98,7 @@ export default function ContactClient() {
                 <p className="text-[10px] tracking-[0.3em] uppercase text-stone-400 mb-3 font-light">
                   Response Time
                 </p>
-                <p className="font-display text-3xl font-light text-[#1a1a1a] mb-3">
-                  24–48 hours
-                </p>
+                <p className="font-display text-3xl font-light text-[#1a1a1a] mb-3">24–48 hours</p>
                 <p className="text-sm text-stone-500 font-light leading-relaxed">
                   All messages are read personally. If you prefer a faster response, use the booking
                   calendar below to schedule directly.
@@ -124,6 +126,32 @@ export default function ContactClient() {
             </h2>
           </motion.div>
           <CalendlyEmbed url="https://calendly.com/YOUR_HANDLE/30min" />
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-24 bg-stone-100">
+        <div className="max-w-4xl mx-auto px-6 lg:px-10 text-center">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="font-display text-4xl md:text-5xl font-light leading-tight mb-6"
+          >
+            Still have questions?
+          </motion.h2>
+          <p className="text-stone-500 font-light mb-10 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+            Check the services page for FAQs, or just send a message — there are no bad questions.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <PremiumButton
+              href="/services"
+              variant="dark"
+              className="w-full sm:w-auto justify-center"
+            >
+              View Services & FAQ
+            </PremiumButton>
+          </div>
         </div>
       </section>
     </div>

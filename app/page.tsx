@@ -20,25 +20,43 @@ const stats = [
 const previewServices = [
   {
     title: '1:1 Coaching',
-    description: 'Fully personalized programming, nutrition guidance, and weekly check-ins tailored to your unique goals and lifestyle.',
+    description:
+      'Fully personalized programming, nutrition guidance, and weekly check-ins tailored to your unique goals and lifestyle.',
     price: '$350',
     priceLabel: 'per month',
-    features: ['Custom training plan', 'Nutrition framework', 'Weekly video check-in', 'Unlimited messaging'],
+    features: [
+      'Custom training plan',
+      'Nutrition framework',
+      'Weekly video check-in',
+      'Unlimited messaging',
+    ],
   },
   {
     title: 'Group Program',
-    description: 'Train alongside a curated cohort with live sessions, shared accountability, and community-powered momentum.',
+    description:
+      'Train alongside a curated cohort with live sessions, shared accountability, and community-powered momentum.',
     price: '$120',
     priceLabel: 'per month',
-    features: ['Live group sessions 3x/week', 'Shared workout library', 'Community Slack channel', 'Monthly group call'],
+    features: [
+      'Live group sessions 3x/week',
+      'Shared workout library',
+      'Community Slack channel',
+      'Monthly group call',
+    ],
     featured: true,
   },
   {
     title: 'Audit & Plan',
-    description: 'A one-time deep-dive into your current habits with a comprehensive action plan you can execute independently.',
+    description:
+      'A one-time deep-dive into your current habits with a comprehensive action plan you can execute independently.',
     price: '$199',
     priceLabel: 'one time',
-    features: ['90-min strategy session', 'Full written assessment', '12-week training plan', '2-week follow-up call'],
+    features: [
+      '90-min strategy session',
+      'Full written assessment',
+      '12-week training plan',
+      '2-week follow-up call',
+    ],
   },
 ]
 
@@ -46,7 +64,8 @@ const previewTestimonials = [
   {
     name: 'Sarah M.',
     result: 'Lost 28 lbs',
-    quote: 'I had tried every program out there. This was different — it treated me like an individual, not a template.',
+    quote:
+      'I had tried every program out there. This was different — it treated me like an individual, not a template.',
     duration: '6 months',
   },
   {
@@ -58,7 +77,8 @@ const previewTestimonials = [
   {
     name: 'Priya K.',
     result: 'Built muscle + confidence',
-    quote: 'Beyond the physical results, I finally understand my body. That knowledge is priceless.',
+    quote:
+      'Beyond the physical results, I finally understand my body. That knowledge is priceless.',
     duration: '9 months',
   },
 ]
@@ -108,10 +128,11 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.9 }}
             >
+              {/* aspect-[4/5] caps height on mobile so a portrait doesn't dominate the screen */}
               <img
                 src="https://placehold.co/600x700/e5e0d8/9e8f7d?text=Coach+Photo"
                 alt="Coach portrait"
-                className="w-full object-cover grayscale"
+                className="w-full aspect-[4/5] object-cover grayscale"
               />
             </motion.div>
 
@@ -130,51 +151,38 @@ export default function HomePage() {
 
               <SplitText
                 text="No fads. No shortcuts."
-                className="font-display text-5xl md:text-6xl font-light leading-tight"
+                className="font-display text-4xl md:text-5xl font-light leading-tight mb-6"
                 delay={0.1}
-                stagger={0.08}
+                stagger={0.06}
               />
               <SplitText
-                text="Just results."
-                className="font-display text-5xl md:text-6xl font-light italic text-stone-400 leading-tight"
+                text="Just results that last."
+                className="font-display text-4xl md:text-5xl font-light italic text-stone-400 leading-tight"
                 delay={0.2}
                 stagger={0.1}
               />
 
               <motion.p
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-stone-500 leading-relaxed mt-8 mb-4 font-light"
+                transition={{ delay: 0.35 }}
+                className="text-stone-500 font-light leading-relaxed mt-8 mb-10 text-sm md:text-base"
               >
-                Every program is built from scratch around you — your schedule, your history, your
-                goals. Not a template with your name on it.
-              </motion.p>
-              <motion.p
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="text-stone-500 leading-relaxed mb-10 font-light"
-              >
-                Whether you are brand new to fitness or a seasoned athlete hitting a plateau — there
-                is a path forward, and I will help you find it.
+                Every plan is built from scratch around your body, schedule, and goals. No
+                templates. No guesswork. Just a clear, intelligent path from where you are to where
+                you want to be.
               </motion.p>
 
               <motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.4 }}
+                transition={{ delay: 0.45 }}
               >
-                <Link
-                  href="/about"
-                  className="group inline-flex items-center gap-3 text-sm tracking-wider border-b border-[#1a1a1a] pb-0.5 hover:border-stone-400 hover:text-stone-500 transition-all duration-300"
-                >
-                  My full story
-                  <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
-                </Link>
+                <PremiumButton href="/about" variant="dark">
+                  Meet the Coach
+                </PremiumButton>
               </motion.div>
             </div>
           </div>
@@ -182,9 +190,9 @@ export default function HomePage() {
       </section>
 
       {/* ── SERVICES PREVIEW ── */}
-      <section className="py-28 md:py-40 bg-stone-100">
+      <section className="py-28 md:py-40 bg-stone-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <motion.div
                 initial={{ opacity: 0 }}
@@ -194,17 +202,17 @@ export default function HomePage() {
               >
                 <div className="w-8 h-px bg-stone-400" />
                 <span className="text-[10px] tracking-[0.4em] uppercase text-stone-400 font-light">
-                  What&apos;s Offered
+                  What I Offer
                 </span>
               </motion.div>
               <SplitText
-                text="Services built"
+                text="The right level"
                 className="font-display text-5xl md:text-6xl font-light leading-tight"
-                delay={0}
-                stagger={0.1}
+                delay={0.1}
+                stagger={0.07}
               />
               <SplitText
-                text="around you."
+                text="for where you are."
                 className="font-display text-5xl md:text-6xl font-light italic text-stone-400 leading-tight"
                 delay={0.2}
                 stagger={0.1}
@@ -256,12 +264,12 @@ export default function HomePage() {
             <SplitText
               text="Real people. Real results."
               className="font-display text-5xl md:text-6xl font-light leading-tight"
-              delay={0}
-              stagger={0.08}
+              delay={0.1}
+              stagger={0.06}
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
             {previewTestimonials.map((t, i) => (
               <TestimonialCard key={t.name} {...t} index={i} />
             ))}
@@ -271,8 +279,7 @@ export default function HomePage() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-            className="mt-14 text-center"
+            className="text-center"
           >
             <Link
               href="/testimonials"
@@ -286,36 +293,64 @@ export default function HomePage() {
       </section>
 
       {/* ── FINAL CTA ── */}
-      <section className="bg-stone-100 py-28 md:py-40">
+      <section className="bg-[#1a1a1a] py-28 md:py-36">
         <div className="max-w-4xl mx-auto px-6 lg:px-10 text-center">
-          <SplitText
-            text="Ready to start?"
-            className="font-display text-6xl md:text-7xl font-light leading-none mb-8"
-            delay={0}
-            stagger={0.08}
-          />
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-            className="text-stone-500 font-light text-lg mb-12 max-w-lg mx-auto leading-relaxed"
-          >
-            Book a free 30-minute discovery call. No pressure — just a conversation
-            about where you are and where you want to go.
-          </motion.p>
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.5 }}
-            className="flex flex-wrap gap-4 justify-center"
+            className="flex items-center justify-center gap-4 mb-8"
           >
-            <PremiumButton href="/contact#calendly" variant="dark">
+            <div className="w-8 h-px bg-stone-700" />
+            <span className="text-[10px] tracking-[0.4em] uppercase text-stone-600 font-light">
+              Ready?
+            </span>
+            <div className="w-8 h-px bg-stone-700" />
+          </motion.div>
+
+          <SplitText
+            text="Your transformation"
+            className="font-display text-5xl md:text-7xl font-light text-stone-100 leading-none"
+            delay={0.1}
+            stagger={0.07}
+          />
+          <SplitText
+            text="starts with a call."
+            className="font-display text-5xl md:text-7xl font-light text-stone-400 italic leading-none"
+            delay={0.25}
+            stagger={0.07}
+          />
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.4 }}
+            className="text-stone-500 font-light mt-8 mb-12 text-lg max-w-xl mx-auto leading-relaxed"
+          >
+            No pressure. No pitch. Just 30 minutes to see if we're a fit.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.5 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+          >
+            <PremiumButton
+              href="/contact#calendly"
+              variant="light"
+              className="w-full sm:w-auto justify-center"
+            >
               Book a Free Call
             </PremiumButton>
-            <PremiumButton href="/services" variant="outline">
-              View Services
+            <PremiumButton
+              href="/services"
+              variant="outline"
+              className="w-full sm:w-auto justify-center"
+            >
+              View Pricing
             </PremiumButton>
           </motion.div>
         </div>

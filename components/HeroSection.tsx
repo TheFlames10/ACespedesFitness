@@ -8,51 +8,68 @@ import PremiumButton from './PremiumButton'
 export default function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [videoLoaded, setVideoLoaded] = useState(false)
+  const [shouldPlayVideo, setShouldPlayVideo] = useState(false)
 
   useEffect(() => {
+    // Don't autoplay video if user prefers reduced motion or is on a slow connection
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // @ts-ignore – navigator.connection is non-standard but widely supported on mobile
+    const conn = (navigator as any).connection?.effectiveType
+    const isSlowConnection = conn === '2g' || conn === 'slow-2g'
+    setShouldPlayVideo(!prefersReduced && !isSlowConnection)
+  }, [])
+
+  useEffect(() => {
+    if (!shouldPlayVideo) return
     const v = videoRef.current
     if (!v) return
     v.play().catch(() => {})
-  }, [])
+  }, [shouldPlayVideo])
 
   return (
     <section className="relative min-h-screen flex flex-col justify-end bg-[#0d0d0d] overflow-hidden">
 
-      {/* ── VIDEO BACKGROUND ── */}
+      {/* ── VIDEO / STATIC BACKGROUND ── */}
       <div className="absolute inset-0">
-        {/* Fallback dark gradient while video loads */}
+        {/* Fallback gradient — always visible until video loads (or if video skipped) */}
         <div
           className={`absolute inset-0 bg-gradient-to-br from-stone-900 via-[#0d0d0d] to-stone-950 transition-opacity duration-1000 ${
             videoLoaded ? 'opacity-0' : 'opacity-100'
           }`}
         />
 
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          onCanPlay={() => setVideoLoaded(true)}
-          className={`w-full h-full object-cover transition-opacity duration-1000 ${
-            videoLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
-          style={{ filter: 'grayscale(30%) contrast(1.1)' }}
-        >
-          {/* Pexels gym video – free to use */}
-          <source
-            src="https://videos.pexels.com/video-files/7991579/7991579-uhd_2560_1440_25fps.mp4"
-            type="video/mp4"
-          />
-        </video>
+        {shouldPlayVideo && (
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            onCanPlay={() => setVideoLoaded(true)}
+            className={`w-full h-full object-cover transition-opacity duration-1000 ${
+              videoLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{ filter: 'grayscale(30%) contrast(1.1)' }}
+          >
+            {/* Pexels gym video – free to use */}
+            <source
+              src="https://videos.pexels.com/video-files/7991579/7991579-uhd_2560_1440_25fps.mp4"
+              type="video/mp4"
+            />
+          </video>
+        )}
 
         {/* Multi-layer cinematic grade */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-[#0d0d0d]/55 to-[#0d0d0d]/10" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d]/60 via-transparent to-transparent" />
         {/* Subtle vignette */}
-        <div className="absolute inset-0" style={{
-          background: 'radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.65) 100%)'
-        }} />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.65) 100%)',
+          }}
+        />
       </div>
 
       {/* ── GRAIN TEXTURE ── */}
@@ -98,26 +115,26 @@ export default function HeroSection() {
           </span>
         </motion.div>
 
-        {/* Headline — SplitText */}
+        {/* Headline — min clamp reduced from 3.5rem → 2.8rem for 375px safety */}
         <div className="mb-10">
           <SplitText
             as="h1"
             text="Build the body"
-            className="font-display text-[clamp(3.5rem,9vw,8.5rem)] font-light text-stone-50 leading-none block"
+            className="font-display text-[clamp(2.8rem,9vw,8.5rem)] font-light text-stone-50 leading-none block"
             delay={0.35}
             stagger={0.08}
           />
           <SplitText
             as="h1"
             text="you were meant"
-            className="font-display text-[clamp(3.5rem,9vw,8.5rem)] font-light text-stone-300 leading-none block italic"
+            className="font-display text-[clamp(2.8rem,9vw,8.5rem)] font-light text-stone-300 leading-none block italic"
             delay={0.55}
             stagger={0.08}
           />
           <SplitText
             as="h1"
             text="to carry."
-            className="font-display text-[clamp(3.5rem,9vw,8.5rem)] font-light text-stone-50 leading-none block"
+            className="font-display text-[clamp(2.8rem,9vw,8.5rem)] font-light text-stone-50 leading-none block"
             delay={0.72}
             stagger={0.09}
           />
@@ -134,17 +151,25 @@ export default function HeroSection() {
           then takes you further than you imagined possible.
         </motion.p>
 
-        {/* CTAs */}
+        {/* CTAs — stack on mobile, row on sm+ */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 1.3 }}
-          className="flex flex-wrap gap-4"
+          className="flex flex-col sm:flex-row gap-4"
         >
-          <PremiumButton href="/contact#calendly" variant="light">
+          <PremiumButton
+            href="/contact#calendly"
+            variant="light"
+            className="w-full sm:w-auto justify-center"
+          >
             Book a Free Call
           </PremiumButton>
-          <PremiumButton href="/services" variant="outline">
+          <PremiumButton
+            href="/services"
+            variant="outline"
+            className="w-full sm:w-auto justify-center"
+          >
             View Services
           </PremiumButton>
         </motion.div>
