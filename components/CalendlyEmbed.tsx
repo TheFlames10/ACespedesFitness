@@ -26,7 +26,7 @@ export default function CalendlyEmbed({
     <div className="w-full">
       <div
         className="calendly-inline-widget w-full"
-        data-url={url}
+        data-url={`${url}?hide_gdpr_banner=1`}
         style={{ minWidth: '320px', height: '700px' }}
       />
     </div>
