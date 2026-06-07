@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 
@@ -18,7 +19,6 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
 
-  // On home page the hero is dark; on other pages the bg is light
   const isHome = pathname === '/'
 
   useEffect(() => {
@@ -34,11 +34,8 @@ export default function Navbar() {
     return () => { document.body.style.overflow = '' }
   }, [menuOpen])
 
-  // Scrolled or non-home: show light bar. Home + not-scrolled: fully transparent over dark hero.
   const lightBar = scrolled || !isHome
 
-  const logoColor = lightBar ? 'text-[#1C1C1E]' : 'text-stone-100'
-  const logoSubColor = lightBar ? 'text-stone-400' : 'text-stone-500'
   const linkColor = (active: boolean) =>
     lightBar
       ? active ? 'text-[#1C1C1E]' : 'text-stone-400 hover:text-[#1C1C1E]'
@@ -59,13 +56,15 @@ export default function Navbar() {
         }`}
       >
         <nav className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
-          <Link href="/" className="flex flex-col leading-none group">
-            <span className={`font-display text-2xl font-light tracking-wide transition-colors duration-300 group-hover:opacity-60 ${logoColor}`}>
-              ACES Method
-            </span>
-            <span className={`text-[9px] tracking-[0.35em] uppercase font-light transition-colors duration-300 ${logoSubColor}`}>
-              Coach Cespedes
-            </span>
+          <Link href="/" className="flex items-center group">
+            <Image
+              src="/logo.png"
+              alt="ACES Method — Coach Cespedes"
+              width={120}
+              height={48}
+              className="h-16 w-auto object-contain transition-opacity duration-300 group-hover:opacity-70"
+              priority
+            />
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
@@ -128,9 +127,9 @@ export default function Navbar() {
               ))}
             </nav>
             <div className="mt-12 flex gap-6">
-              <a href="https://www.instagram.com/angel_cespedesfit" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">IG</a>
-              <a href="https://www.tiktok.com/@angel_cespedesfitness" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">TikTok</a>
-              <a href="https://www.youtube.com/@angelc_fitnesss" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">YouTube</a>
+              <a href="https://www.instagram.com/CoachACES" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">IG</a>
+              <a href="https://www.tiktok.com/@CoachACES" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">TikTok</a>
+              <a href="https://www.youtube.com/@CoachACES" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">YouTube</a>
             </div>
           </motion.div>
         )}

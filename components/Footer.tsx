@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
 const footerLinks = [
   { href: '/about', label: 'About' },
@@ -8,9 +9,9 @@ const footerLinks = [
 ]
 
 const socialLinks = [
-  { href: 'https://www.instagram.com/angel_cespedesfit', label: 'Instagram' },
-  { href: 'https://www.tiktok.com/@angel_cespedesfitness', label: 'TikTok' },
-  { href: 'https://www.youtube.com/@angelc_fitnesss', label: 'YouTube' },
+  { href: 'https://www.instagram.com/CoachACES', label: 'Instagram' },
+  { href: 'https://www.tiktok.com/@CoachACES', label: 'TikTok' },
+  { href: 'https://www.youtube.com/@CoachACES', label: 'YouTube' },
 ]
 
 export default function Footer() {
@@ -20,13 +21,14 @@ export default function Footer() {
         {/* Main row */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           {/* Brand */}
-          <Link href="/" className="flex flex-col leading-none group shrink-0">
-            <span className="font-display text-xl font-light tracking-wide text-stone-100 group-hover:opacity-60 transition-opacity duration-300">
-              ACES Method
-            </span>
-            <span className="text-[8px] tracking-[0.35em] uppercase text-stone-600 font-light mt-0.5">
-              Coach Cespedes
-            </span>
+          <Link href="/" className="group shrink-0">
+            <Image
+              src="/logo.png"
+              alt="ACES Method — Coach Cespedes"
+              width={100}
+              height={40}
+              className="h-20 w-auto object-contain transition-opacity duration-300 group-hover:opacity-70"
+            />
           </Link>
 
           {/* Nav links */}
