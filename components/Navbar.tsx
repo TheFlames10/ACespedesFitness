@@ -18,8 +18,11 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
 
+  // On home page the hero is dark; on other pages the bg is light
+  const isHome = pathname === '/'
+
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
+    const handleScroll = () => setScrolled(window.scrollY > 40)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -31,21 +34,36 @@ export default function Navbar() {
     return () => { document.body.style.overflow = '' }
   }, [menuOpen])
 
+  // Scrolled or non-home: show light bar. Home + not-scrolled: fully transparent over dark hero.
+  const lightBar = scrolled || !isHome
+
+  const logoColor = lightBar ? 'text-[#1C1C1E]' : 'text-stone-100'
+  const logoSubColor = lightBar ? 'text-stone-400' : 'text-stone-500'
+  const linkColor = (active: boolean) =>
+    lightBar
+      ? active ? 'text-[#1C1C1E]' : 'text-stone-400 hover:text-[#1C1C1E]'
+      : active ? 'text-stone-100' : 'text-stone-500 hover:text-stone-100'
+  const ctaBorder = lightBar
+    ? 'border-[#1C1C1E] text-[#1C1C1E] hover:bg-[#bd0039] hover:border-[#bd0039] hover:text-white'
+    : 'border-stone-600 text-stone-300 hover:bg-[#bd0039] hover:border-[#bd0039] hover:text-white'
+  const ctaActive = 'bg-[#bd0039] text-white border-[#bd0039]'
+  const hamburgerColor = lightBar ? 'bg-[#1C1C1E]' : 'bg-stone-300'
+
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
+          lightBar
             ? 'bg-[#fafafa]/95 backdrop-blur-md border-b border-stone-200'
             : 'bg-transparent'
         }`}
       >
-        <nav className="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+        <nav className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
           <Link href="/" className="flex flex-col leading-none group">
-            <span className="font-display text-2xl font-light tracking-wide text-[#1C1C1E] group-hover:opacity-60 transition-opacity duration-300">
+            <span className={`font-display text-2xl font-light tracking-wide transition-colors duration-300 group-hover:opacity-60 ${logoColor}`}>
               ACES Method
             </span>
-            <span className="text-[9px] tracking-[0.35em] uppercase text-stone-400 font-light">
+            <span className={`text-[9px] tracking-[0.35em] uppercase font-light transition-colors duration-300 ${logoSubColor}`}>
               Coach Cespedes
             </span>
           </Link>
@@ -57,11 +75,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-sm tracking-wide transition-colors duration-200 ${
-                    pathname === link.href
-                      ? 'text-[#1C1C1E]'
-                      : 'text-stone-400 hover:text-[#1C1C1E]'
-                  }`}
+                  className={`text-sm tracking-wide transition-colors duration-200 ${linkColor(pathname === link.href)}`}
                 >
                   {link.label}
                 </Link>
@@ -70,9 +84,7 @@ export default function Navbar() {
             <Link
               href="/contact"
               className={`text-sm px-5 py-2 border transition-all duration-200 tracking-wide ${
-                pathname === '/contact'
-                  ? 'bg-[#bd0039] text-white border-[#bd0039]'
-                  : 'border-[#1C1C1E] text-[#1C1C1E] hover:bg-[#bd0039] hover:border-[#bd0039] hover:text-white'
+                pathname === '/contact' ? ctaActive : ctaBorder
               }`}
             >
               Work With Me
@@ -85,9 +97,9 @@ export default function Navbar() {
             className="md:hidden flex flex-col gap-1.5 p-2"
             aria-label="Toggle menu"
           >
-            <span className={`block w-6 h-px bg-[#1C1C1E] transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-            <span className={`block w-6 h-px bg-[#1C1C1E] transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
-            <span className={`block w-6 h-px bg-[#1C1C1E] transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+            <span className={`block w-6 h-px transition-all duration-300 ${hamburgerColor} ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`block w-6 h-px transition-all duration-300 ${hamburgerColor} ${menuOpen ? 'opacity-0' : ''}`} />
+            <span className={`block w-6 h-px transition-all duration-300 ${hamburgerColor} ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
           </button>
         </nav>
       </header>

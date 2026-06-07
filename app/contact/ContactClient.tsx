@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import PageHero from '@/components/PageHero'
 import CalendlyEmbed from '@/components/CalendlyEmbed'
 
 const socialLinks = [
@@ -66,29 +67,12 @@ function ContactForm() {
 
 export default function ContactClient() {
   return (
-    <div className="pt-20">
-      {/* Header */}
-      <section className="py-24 md:py-36 bg-stone-100">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-[10px] tracking-[0.4em] uppercase text-stone-400 mb-6 font-light"
-          >
-            Get in Touch
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-[2.75rem] md:text-8xl font-light leading-none max-w-3xl"
-          >
-            Let&apos;s start a
-            <br />
-            <em className="italic text-[#bd0039]">conversation.</em>
-          </motion.h1>
-        </div>
-      </section>
+    <div>
+      <PageHero
+        eyebrow="Get in Touch"
+        title="Let's start a conversation."
+        subtitle="Book a free 20-minute call or send a message. No pressure, just a conversation about where you are and where you want to be."
+      />
 
       {/* Form + Info */}
       <section className="py-28 md:py-36">
@@ -141,9 +125,9 @@ export default function ContactClient() {
                 <p className="text-[10px] tracking-[0.3em] uppercase text-stone-400 mb-3 font-light">
                   Response Time
                 </p>
-                <p className="font-display text-3xl font-light text-[#1C1C1E] mb-3">24–48 hrs</p>
+                <p className="font-display text-3xl font-light text-[#1C1C1E] mb-3">24 to 48 hrs</p>
                 <p className="text-sm text-stone-500 font-light leading-relaxed">
-                  All messages are read personally. For faster response, book a call directly below.
+                  All messages are read personally. For a faster response, book a call directly below.
                 </p>
               </div>
             </motion.div>
