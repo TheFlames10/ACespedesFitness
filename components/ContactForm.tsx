@@ -3,8 +3,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/your-form-id'
-
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
 export default function ContactForm() {
@@ -27,9 +25,9 @@ export default function ContactForm() {
     setStatus('submitting')
 
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
+      const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       })
 
@@ -111,7 +109,7 @@ export default function ContactForm() {
 
             <div>
               <label className="block text-[10px] tracking-[0.3em] uppercase text-stone-400 mb-3 font-light">
-                Primary Goal
+                What brings you here?
               </label>
               <select
                 name="goal"
@@ -121,29 +119,30 @@ export default function ContactForm() {
                 className={`${inputClass} cursor-pointer appearance-none`}
               >
                 <option value="" disabled>
-                  Select your goal...
+                  Select an option...
                 </option>
                 <option value="weight-loss">Weight Loss</option>
                 <option value="muscle-gain">Muscle & Strength Gain</option>
                 <option value="athletic-performance">Athletic Performance</option>
                 <option value="general-fitness">General Fitness & Health</option>
                 <option value="lifestyle">Lifestyle & Habit Change</option>
+                <option value="question">Just have a question</option>
                 <option value="other">Other</option>
               </select>
             </div>
 
             <div>
               <label className="block text-[10px] tracking-[0.3em] uppercase text-stone-400 mb-3 font-light">
-                Tell Me About Yourself
+                Your Message
               </label>
               <textarea
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Share where you are now, where you want to be, and any relevant history..."
+                placeholder="Ask a question, share where you're at, or just say hello — whatever's on your mind."
                 rows={5}
                 required
-                className={`${inputClass} resize-none`}
+                className={`${inputClass} resize-none overflow-hidden`}
               />
             </div>
 

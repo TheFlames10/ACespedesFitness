@@ -53,8 +53,8 @@ export default function ContactClient() {
               <div className="mb-10">
                 <h2 className="font-display text-4xl font-light mb-4">Send a message</h2>
                 <p className="text-stone-500 font-light text-sm leading-relaxed">
-                  Fill out the form below and expect a response within 24 to 48 hours. If you have
-                  an urgent inquiry, call or email directly.
+                  Have a question, want to learn more, or ready to get started? Fill out the form
+                  and you'll hear back within 24 to 48 hours.
                 </p>
               </div>
               <ContactForm />
