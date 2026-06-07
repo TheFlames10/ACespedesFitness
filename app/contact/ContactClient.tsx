@@ -5,9 +5,9 @@ import CalendlyEmbed from '@/components/CalendlyEmbed'
 import ContactForm from '@/components/ContactForm'
 
 const socialLinks = [
-  { label: 'Instagram', handle: '@CoachACES', href: 'https://www.instagram.com/CoachACES' },
-  { label: 'TikTok', handle: '@CoachACES', href: 'https://www.tiktok.com/@CoachACES' },
-  { label: 'YouTube', handle: '@CoachACES', href: 'https://www.youtube.com/@CoachACES' },
+  { label: 'Instagram', handle: '@angel_cespedesfit', href: 'https://www.instagram.com/angel_cespedesfit' },
+  { label: 'TikTok', handle: '@angel_cespedesfitness', href: 'https://www.tiktok.com/@angel_cespedesfitness' },
+  { label: 'YouTube', handle: '@angelc_fitnesss', href: 'https://www.youtube.com/@angelc_fitnesss' },
 ]
 
 export default function ContactClient() {

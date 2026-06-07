@@ -128,9 +128,9 @@ export default function Navbar() {
               ))}
             </nav>
             <div className="mt-12 flex gap-6">
-              <a href="https://www.instagram.com/CoachACES" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">IG</a>
-              <a href="https://www.tiktok.com/@CoachACES" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">TikTok</a>
-              <a href="https://www.youtube.com/@CoachACES" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">YouTube</a>
+              <a href="https://www.instagram.com/angel_cespedesfit" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">IG</a>
+              <a href="https://www.tiktok.com/@angel_cespedesfitness" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">TikTok</a>
+              <a href="https://www.youtube.com/@angelc_fitnesss" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">YouTube</a>
             </div>
           </motion.div>
         )}

@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     title: `${SITE_NAME} | Elite Fitness & Performance Coaching`,
     description: SITE_DESCRIPTION,
     images: ['/og-image.jpg'],
-    creator: '@meridiancoach',
+    creator: '@angel_cespedesfit',
   },
   alternates: {
     canonical: SITE_URL,
@@ -106,9 +106,9 @@ export default function RootLayout({
       reviewCount: '200',
     },
     sameAs: [
-      'https://www.instagram.com/meridiancoaching',
-      'https://www.linkedin.com/company/meridiancoaching',
-      'https://www.youtube.com/@meridiancoaching',
+      'https://www.instagram.com/angel_cespedesfit',
+      'https://www.tiktok.com/@angel_cespedesfitness',
+      'https://www.youtube.com/@angelc_fitnesss',
     ],
   }
 

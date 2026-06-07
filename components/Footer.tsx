@@ -8,9 +8,9 @@ const footerLinks = [
 ]
 
 const socialLinks = [
-  { href: 'https://www.instagram.com/CoachACES', label: 'Instagram' },
-  { href: 'https://www.tiktok.com/@CoachACES', label: 'TikTok' },
-  { href: 'https://www.youtube.com/@CoachACES', label: 'YouTube' },
+  { href: 'https://www.instagram.com/angel_cespedesfit', label: 'Instagram' },
+  { href: 'https://www.tiktok.com/@angel_cespedesfitness', label: 'TikTok' },
+  { href: 'https://www.youtube.com/@angelc_fitnesss', label: 'YouTube' },
 ]
 
 export default function Footer() {
