@@ -49,7 +49,7 @@ export const metadata: Metadata = {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} — Elite Fitness & Performance Coaching`,
+        alt: `${SITE_NAME} | Elite Fitness & Performance Coaching`,
       },
     ],
   },
@@ -113,7 +113,7 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

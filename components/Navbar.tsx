@@ -24,9 +24,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  useEffect(() => {
-    setMenuOpen(false)
-  }, [pathname])
+  useEffect(() => { setMenuOpen(false) }, [pathname])
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
@@ -38,17 +36,17 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'bg-[#faf9f7]/95 backdrop-blur-md border-b border-stone-200'
+            ? 'bg-[#fafafa]/95 backdrop-blur-md border-b border-stone-200'
             : 'bg-transparent'
         }`}
       >
         <nav className="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
           <Link href="/" className="flex flex-col leading-none group">
-            <span className="font-display text-2xl font-light tracking-wide text-[#1a1a1a] group-hover:opacity-60 transition-opacity duration-300">
-              Meridian
+            <span className="font-display text-2xl font-light tracking-wide text-[#1C1C1E] group-hover:opacity-60 transition-opacity duration-300">
+              ACES Method
             </span>
             <span className="text-[9px] tracking-[0.35em] uppercase text-stone-400 font-light">
-              Coaching
+              Coach Cespedes
             </span>
           </Link>
 
@@ -61,8 +59,8 @@ export default function Navbar() {
                   href={link.href}
                   className={`text-sm tracking-wide transition-colors duration-200 ${
                     pathname === link.href
-                      ? 'text-[#1a1a1a]'
-                      : 'text-stone-400 hover:text-[#1a1a1a]'
+                      ? 'text-[#1C1C1E]'
+                      : 'text-stone-400 hover:text-[#1C1C1E]'
                   }`}
                 >
                   {link.label}
@@ -71,86 +69,57 @@ export default function Navbar() {
             })}
             <Link
               href="/contact"
-              className={`text-sm tracking-wide transition-colors duration-200 ${
+              className={`text-sm px-5 py-2 border transition-all duration-200 tracking-wide ${
                 pathname === '/contact'
-                  ? 'text-[#1a1a1a]'
-                  : 'text-stone-400 hover:text-[#1a1a1a]'
+                  ? 'bg-[#bd0039] text-white border-[#bd0039]'
+                  : 'border-[#1C1C1E] text-[#1C1C1E] hover:bg-[#bd0039] hover:border-[#bd0039] hover:text-white'
               }`}
             >
-              Contact
-            </Link>
-            <Link
-              href="/contact#calendly"
-              className="ml-2 px-6 py-2.5 bg-[#1a1a1a] text-[#faf9f7] text-sm tracking-wider hover:bg-stone-700 transition-colors duration-200"
-            >
-              Book a Call
+              Work With Me
             </Link>
           </div>
 
+          {/* Mobile hamburger */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden flex flex-col gap-[5px] p-2 z-50 relative"
+            className="md:hidden flex flex-col gap-1.5 p-2"
             aria-label="Toggle menu"
           >
-            <span
-              className={`block w-6 h-px bg-[#1a1a1a] transition-all duration-300 origin-center ${
-                menuOpen ? 'rotate-45 translate-y-[7px]' : ''
-              }`}
-            />
-            <span
-              className={`block w-6 h-px bg-[#1a1a1a] transition-all duration-300 ${
-                menuOpen ? 'opacity-0 scale-x-0' : ''
-              }`}
-            />
-            <span
-              className={`block w-6 h-px bg-[#1a1a1a] transition-all duration-300 origin-center ${
-                menuOpen ? '-rotate-45 -translate-y-[7px]' : ''
-              }`}
-            />
+            <span className={`block w-6 h-px bg-[#1C1C1E] transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`block w-6 h-px bg-[#1C1C1E] transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
+            <span className={`block w-6 h-px bg-[#1C1C1E] transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
           </button>
         </nav>
       </header>
 
+      {/* Mobile Menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-[#faf9f7] flex flex-col pt-28 px-8 md:hidden"
+            initial={{ opacity: 0, x: '100%' }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: '100%' }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-40 bg-[#fafafa] flex flex-col pt-24 px-8"
           >
-            {navLinks.map((link, i) => (
-              <motion.div
-                key={link.href}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.08, duration: 0.3 }}
-                className="border-b border-stone-200"
-              >
+            <nav className="flex flex-col gap-6">
+              {navLinks.map((link) => (
                 <Link
+                  key={link.href}
                   href={link.href}
-                  className={`block py-5 font-display text-4xl font-light tracking-wide ${
-                    pathname === link.href ? 'text-[#1a1a1a]' : 'text-stone-400'
+                  className={`font-display text-4xl font-light transition-colors duration-200 ${
+                    pathname === link.href ? 'text-[#bd0039]' : 'text-[#1C1C1E]'
                   }`}
                 >
                   {link.label}
                 </Link>
-              </motion.div>
-            ))}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.45 }}
-              className="mt-10"
-            >
-              <Link
-                href="/contact#calendly"
-                className="inline-block px-8 py-4 bg-[#1a1a1a] text-[#faf9f7] tracking-wider text-sm"
-              >
-                Book a Call
-              </Link>
-            </motion.div>
+              ))}
+            </nav>
+            <div className="mt-12 flex gap-6">
+              <a href="https://www.instagram.com/CoachACES" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">IG</a>
+              <a href="https://www.tiktok.com/@CoachACES" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">TikTok</a>
+              <a href="https://www.youtube.com/@CoachACES" target="_blank" rel="noreferrer" className="text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors">YouTube</a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -40,14 +40,14 @@ export default function PremiumButton({
         aria-hidden
       />
 
-      {/* Text — slides up, replaced by clone sliding in */}
+      {/* Text slides up, replaced by clone sliding in */}
       <span className="relative flex items-center gap-3 overflow-hidden h-5">
-        {/* Original text — slides up on hover */}
+        {/* Original text slides up on hover */}
         <span className="flex items-center gap-3 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full absolute inset-0">
           {children}
           {arrow && <span>→</span>}
         </span>
-        {/* Clone — slides in from below on hover */}
+        {/* Clone slides in from below on hover */}
         <span className="flex items-center gap-3 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] translate-y-full group-hover:translate-y-0">
           {children}
           {arrow && <span>→</span>}

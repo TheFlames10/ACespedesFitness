@@ -43,137 +43,120 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    'w-full bg-transparent border-b border-stone-300 py-3 text-sm text-[#1a1a1a] placeholder-stone-400 focus:outline-none focus:border-[#1a1a1a] transition-colors duration-200'
+    'w-full bg-transparent border-b border-stone-300 py-3 text-sm text-[#1C1C1E] placeholder-stone-400 focus:outline-none focus:border-[#bd0039] transition-colors duration-200'
 
   return (
-    <div>
-      <AnimatePresence mode="wait">
-        {status === 'success' ? (
-          <motion.div
-            key="success"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="py-16 text-center"
+    <AnimatePresence mode="wait">
+      {status === 'success' ? (
+        <motion.div
+          key="success"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="py-16 text-center"
+        >
+          <div className="font-display text-5xl font-light text-[#1C1C1E] mb-4">
+            Message received.
+          </div>
+          <p className="text-stone-500 text-sm leading-relaxed max-w-sm mx-auto">
+            I&apos;ll be in touch within 24–48 hours. Talk soon.
+          </p>
+          <button
+            onClick={() => setStatus('idle')}
+            className="mt-8 text-xs tracking-widest uppercase text-stone-400 hover:text-[#1C1C1E] transition-colors border-b border-stone-300"
           >
-            <div className="font-display text-5xl font-light text-[#1a1a1a] mb-4">
-              Thank you.
-            </div>
-            <p className="text-stone-500 text-sm leading-relaxed max-w-sm mx-auto">
-              Your message has been received. Expect a response within 24–48 hours.
-            </p>
-            <button
-              onClick={() => setStatus('idle')}
-              className="mt-8 text-xs tracking-widest uppercase text-stone-400 hover:text-[#1a1a1a] transition-colors border-b border-stone-300"
-            >
-              Send another message
-            </button>
-          </motion.div>
-        ) : (
-          <motion.form
-            key="form"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            onSubmit={handleSubmit}
-            className="space-y-8"
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              <div>
-                <label className="block text-[10px] tracking-[0.3em] uppercase text-stone-400 mb-3 font-light">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Jane Smith"
-                  required
-                  className={inputClass}
-                />
-              </div>
-              <div>
-                <label className="block text-[10px] tracking-[0.3em] uppercase text-stone-400 mb-3 font-light">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="jane@example.com"
-                  required
-                  className={inputClass}
-                />
-              </div>
-            </div>
-
+            Send another message
+          </button>
+        </motion.div>
+      ) : (
+        <motion.form
+          key="form"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          onSubmit={handleSubmit}
+          className="space-y-8"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
             <div>
               <label className="block text-[10px] tracking-[0.3em] uppercase text-stone-400 mb-3 font-light">
-                What brings you here?
+                Name
               </label>
-              <select
-                name="goal"
-                value={formData.goal}
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
                 onChange={handleChange}
+                placeholder="Your name"
                 required
-                className={`${inputClass} cursor-pointer appearance-none`}
-              >
-                <option value="" disabled>
-                  Select an option...
-                </option>
-                <option value="weight-loss">Weight Loss</option>
-                <option value="muscle-gain">Muscle & Strength Gain</option>
-                <option value="athletic-performance">Athletic Performance</option>
-                <option value="general-fitness">General Fitness & Health</option>
-                <option value="lifestyle">Lifestyle & Habit Change</option>
-                <option value="question">Just have a question</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-[10px] tracking-[0.3em] uppercase text-stone-400 mb-3 font-light">
-                Your Message
-              </label>
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                placeholder="Ask a question, share where you're at, or just say hello — whatever's on your mind."
-                rows={5}
-                required
-                className={`${inputClass} resize-none overflow-hidden`}
+                className={inputClass}
               />
             </div>
-
-            {status === 'error' && (
-              <p className="text-sm text-red-500">
-                Something went wrong. Please try again or email us directly.
-              </p>
-            )}
-
-            <div className="pt-2">
-              <button
-                type="submit"
-                disabled={status === 'submitting'}
-                className="group px-10 py-4 bg-[#1a1a1a] text-stone-50 text-sm tracking-wider hover:bg-stone-700 transition-all duration-200 disabled:opacity-50 flex items-center gap-3"
-              >
-                {status === 'submitting' ? (
-                  <>
-                    <span className="inline-block w-4 h-4 border border-stone-500 border-t-stone-200 rounded-full animate-spin" />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    Send Message
-                    <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-                  </>
-                )}
-              </button>
+            <div>
+              <label className="block text-[10px] tracking-[0.3em] uppercase text-stone-400 mb-3 font-light">
+                Email
+              </label>
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="your@email.com"
+                required
+                className={inputClass}
+              />
             </div>
-          </motion.form>
-        )}
-      </AnimatePresence>
-    </div>
+          </div>
+
+          <div>
+            <label className="block text-[10px] tracking-[0.3em] uppercase text-stone-400 mb-3 font-light">
+              Primary Goal
+            </label>
+            <select
+              name="goal"
+              value={formData.goal}
+              onChange={handleChange}
+              required
+              className={`${inputClass} cursor-pointer`}
+            >
+              <option value="" disabled>Select your main goal...</option>
+              <option value="fat-loss">Fat Loss</option>
+              <option value="muscle-gain">Muscle Gain</option>
+              <option value="nutrition">Nutrition Coaching Only</option>
+              <option value="in-person">In-Person Training</option>
+              <option value="general-fitness">General Fitness & Health</option>
+              <option value="other">Other / Not Sure Yet</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-[10px] tracking-[0.3em] uppercase text-stone-400 mb-3 font-light">
+              Question / Message
+            </label>
+            <textarea
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              placeholder="Tell me about your goals, where you're at, or anything you'd like to know..."
+              required
+              rows={5}
+              className={`${inputClass} resize-none`}
+            />
+          </div>
+
+          {status === 'error' && (
+            <p className="text-sm text-[#bd0039]">
+              Something went wrong. Please try again or reach out directly on Instagram.
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={status === 'submitting'}
+            className="text-sm tracking-widest uppercase px-8 py-4 bg-[#1C1C1E] text-white hover:bg-[#bd0039] transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {status === 'submitting' ? 'Sending...' : 'Send Message'}
+          </button>
+        </motion.form>
+      )}
+    </AnimatePresence>
   )
 }

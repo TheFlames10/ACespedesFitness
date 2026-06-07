@@ -8,7 +8,6 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const { name, email, goal, message } = body
 
-    // Basic validation
     if (!name || !email || !goal || !message) {
       return NextResponse.json(
         { error: 'All fields are required.' },
@@ -17,26 +16,26 @@ export async function POST(req: NextRequest) {
     }
 
     const goalLabels: Record<string, string> = {
-      'weight-loss': 'Weight Loss',
-      'muscle-gain': 'Muscle & Strength Gain',
-      'athletic-performance': 'Athletic Performance',
+      'fat-loss': 'Fat Loss',
+      'muscle-gain': 'Muscle Gain',
+      'nutrition': 'Nutrition Coaching Only',
+      'in-person': 'In-Person Training',
       'general-fitness': 'General Fitness & Health',
-      'lifestyle': 'Lifestyle & Habit Change',
-      'other': 'Other',
+      'other': 'Other / Not Sure Yet',
     }
 
     const goalLabel = goalLabels[goal] ?? goal
 
     const { error } = await resend.emails.send({
-      from: 'Meridian Contact Form <onboarding@resend.dev>', // change to your verified domain later
+      from: 'ACES Method <onboarding@resend.dev>', // swap to your verified domain when ready
       to: process.env.CONTACT_EMAIL!,
       replyTo: email,
-      subject: `New inquiry from ${name} — ${goalLabel}`,
+      subject: `New inquiry from ${name}: ${goalLabel}`,
       html: `
-        <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
-          <div style="border-bottom: 1px solid #e5e5e5; padding-bottom: 24px; margin-bottom: 24px;">
+        <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; color: #1C1C1E;">
+          <div style="border-bottom: 2px solid #bd0039; padding-bottom: 24px; margin-bottom: 24px;">
             <h1 style="font-size: 28px; font-weight: 300; margin: 0 0 4px 0;">New Contact Form Submission</h1>
-            <p style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #888; margin: 0;">Meridian Coaching</p>
+            <p style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #888; margin: 0;">ACES Method | Coach Cespedes</p>
           </div>
 
           <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
@@ -46,10 +45,10 @@ export async function POST(req: NextRequest) {
             </tr>
             <tr>
               <td style="padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #888; vertical-align: top;">Email</td>
-              <td style="padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px;"><a href="mailto:${email}" style="color: #1a1a1a;">${email}</a></td>
+              <td style="padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px;"><a href="mailto:${email}" style="color: #1C1C1E;">${email}</a></td>
             </tr>
             <tr>
-              <td style="padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #888; vertical-align: top;">Primary Goal</td>
+              <td style="padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #888; vertical-align: top;">Goal</td>
               <td style="padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px;">${goalLabel}</td>
             </tr>
           </table>
@@ -60,7 +59,7 @@ export async function POST(req: NextRequest) {
           </div>
 
           <div style="border-top: 1px solid #e5e5e5; padding-top: 20px;">
-            <a href="mailto:${email}" style="display: inline-block; background: #1a1a1a; color: #fff; text-decoration: none; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 28px;">Reply to ${name}</a>
+            <a href="mailto:${email}" style="display: inline-block; background: #bd0039; color: #fff; text-decoration: none; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 28px;">Reply to ${name}</a>
           </div>
         </div>
       `,

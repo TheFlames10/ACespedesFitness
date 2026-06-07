@@ -74,7 +74,7 @@ export default function ServiceCard({
             ? 'bg-[#1a1a1a] text-stone-100 border-stone-800'
             : 'bg-white border-stone-200'
         }`}
-        // Only promote to its own compositor layer while actively hovered — avoids
+        // Only promote to its own compositor layer while actively hovered, avoids
         // unnecessary GPU layers on mobile where every layer costs memory.
         style={{ transformStyle: 'preserve-3d', willChange: isHovered ? 'transform' : 'auto' }}
       >

@@ -8,22 +8,22 @@ const beliefs = [
   {
     number: '01',
     headline: 'Discipline is a design problem.',
-    body: "Willpower runs out. Systems don't. The reason most people quit isn't weakness — it's that nobody helped them build an environment where showing up is the path of least resistance.",
+    body: "Willpower runs out. Systems don't. The reason most people quit isn't weakness. It's that nobody helped them build an environment where showing up is the path of least resistance.",
   },
   {
     number: '02',
     headline: 'Your body is not the enemy.',
-    body: "It's the most sophisticated instrument you will ever own. Treat it like one. Learn its signals, respect its limits, and push its edges with intelligence — not punishment.",
+    body: "It's the most sophisticated instrument you will ever own. Treat it like one. Learn its signals, respect its limits, and push its edges with intelligence, not punishment.",
   },
   {
     number: '03',
     headline: 'Fast results are a debt you pay twice.',
-    body: "Crash diets. 75-day challenges. Six-week shreds. They work — until they don't. Every shortcut is a loan with compounding interest. We build the kind of progress that doesn't ask for a refund.",
+    body: "Crash diets. 75-day challenges. Six-week shreds. They work, until they don't. Every shortcut is a loan with compounding interest. We build the kind of progress that doesn't ask for a refund.",
   },
   {
     number: '04',
     headline: 'Knowledge is the real transformation.',
-    body: "The goal is never dependency. You should leave this process understanding your body better than when you arrived — so that one day, you simply don't need me anymore.",
+    body: "The goal is never dependency. You should leave this process understanding your body better than when you arrived, so that one day, you simply don't need me anymore.",
   },
 ]
 
@@ -108,8 +108,8 @@ export default function ManifestoBand() {
             transition={{ delay: 0.7, duration: 0.8 }}
             className="mt-10 max-w-xl text-stone-500 font-light text-lg leading-relaxed"
           >
-            This is not about perfection. It&apos;s about showing up with intention —
-            every session, every meal, every choice — until the person you&apos;re becoming
+            This is not about perfection. It&apos;s about showing up with intention,
+            every session, every meal, every choice, until the person you&apos;re becoming
             is simply who you are.
           </motion.p>
         </div>

@@ -1,4 +1,4 @@
-# Meridian Coaching — Next.js Website
+# Meridian Coaching - Next.js Website
 
 A complete, production-ready fitness coaching website built with Next.js 14, Tailwind CSS, and Framer Motion.
 
@@ -39,11 +39,11 @@ Replace the placeholder URL in `app/contact/page.tsx`:
 
 | Route | Description |
 |-------|-------------|
-| `/` | Home — Hero, intro, services preview, testimonials |
-| `/about` | About — Story, philosophy, credentials |
-| `/services` | Services — Pricing cards, add-ons, FAQ |
-| `/testimonials` | Testimonials — Full masonry grid |
-| `/contact` | Contact — Form + Calendly embed |
+| `/` | Home - Hero, intro, services preview, testimonials |
+| `/about` | About - Story, philosophy, credentials |
+| `/services` | Services - Pricing cards, add-ons, FAQ |
+| `/testimonials` | Testimonials - Full masonry grid |
+| `/contact` | Contact - Form + Calendly embed |
 
 ## Deploy to Vercel
 
