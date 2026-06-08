@@ -17,10 +17,10 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer className="bg-[#141414] border-t border-stone-800">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10">
+      <div className="w-full px-6 lg:px-12 py-10">
         {/* Main row */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          {/* Brand */}
+        <div className="flex items-center justify-between gap-6">
+          {/* Logo — hard left */}
           <Link href="/" className="group shrink-0">
             <Image
               src="/logo.png"
@@ -31,7 +31,7 @@ export default function Footer() {
             />
           </Link>
 
-          {/* Nav links */}
+          {/* Nav links — center */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {footerLinks.map((link) => (
               <Link
@@ -44,8 +44,8 @@ export default function Footer() {
             ))}
           </div>
 
-          {/* Social + CTA */}
-          <div className="flex items-center gap-5">
+          {/* Social + CTA — hard right */}
+          <div className="flex items-center gap-5 shrink-0">
             {socialLinks.map((link) => (
               <a
                 key={link.label}

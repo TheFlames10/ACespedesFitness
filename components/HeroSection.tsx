@@ -36,7 +36,7 @@ export default function HeroSection() {
         />
       </div>
 
-      {/* Eyebrow — clears the fixed 80px navbar */}
+      {/* Eyebrow */}
       <motion.div
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -59,39 +59,43 @@ export default function HeroSection() {
         style={{ y: textY }}
         className="relative z-20 flex-1 flex flex-col justify-center px-6 lg:px-12 pt-8 pb-10"
       >
-        {/* Headline */}
         <div className="mb-10">
+
+          {/* NAME — big, white, dominant */}
           <motion.span
             initial={{ opacity: 0, x: -24 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="block font-display text-[clamp(3rem,10vw,9rem)] font-light text-stone-50 leading-[0.92] tracking-tight"
+            transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="block font-display text-[clamp(3.5rem,10vw,9rem)] font-light text-stone-50 leading-[0.92] tracking-tight"
           >
-            You&apos;ve always
+            Angel Cespedes
           </motion.span>
+
+          {/* TAGLINE — smaller, all red, italic */}
           <motion.span
             initial={{ opacity: 0, x: -24 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, delay: 0.46, ease: [0.16, 1, 0.3, 1] }}
-            className="block font-display text-[clamp(3rem,10vw,9rem)] font-light text-stone-50 leading-[0.92] tracking-tight italic"
+            transition={{ duration: 0.9, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="block font-display text-[clamp(1.5rem,3.5vw,3rem)] font-light text-[#bd0039] leading-[1.2] tracking-tight italic mt-8"
           >
-            had it in you.
+            Train with the best.
           </motion.span>
+
         </div>
 
         {/* Body + CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.82, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.8, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col md:flex-row md:items-end gap-10 md:gap-20"
         >
           <div className="max-w-sm">
             <p className="text-stone-400 text-base md:text-lg font-light leading-relaxed mb-8">
-              Personalized coaching that gives you the structure, accountability, and plan to finally become the version of yourself you know you can be.
+              Online and in-person coaching built around your life — with the structure,
+              accountability, and expertise to get you results that actually last.
             </p>
             <div className="flex flex-row gap-3">
-              {/* Primary CTA */}
               <Link
                 href="/contact"
                 className="group inline-flex items-center gap-2 bg-stone-50 text-[#0f0f10] px-6 py-3.5 text-sm tracking-wide font-medium hover:bg-[#bd0039] hover:text-white transition-colors duration-300"
@@ -99,7 +103,6 @@ export default function HeroSection() {
                 Book a Free Call
                 <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </Link>
-              {/* Secondary CTA */}
               <Link
                 href="/services"
                 className="group inline-flex items-center gap-2 border border-stone-600 text-stone-300 px-6 py-3.5 text-sm tracking-wide font-light hover:border-stone-400 hover:text-stone-100 transition-colors duration-300"

@@ -55,8 +55,9 @@ export default function Navbar() {
             : 'bg-transparent'
         }`}
       >
-        <nav className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center group">
+        <nav className="w-full px-6 lg:px-12 h-20 flex items-center justify-between">
+          {/* Logo — hard left */}
+          <Link href="/" className="flex items-center group shrink-0">
             <Image
               src="/logo.png"
               alt="ACES Method — Coach Cespedes"
@@ -67,7 +68,8 @@ export default function Navbar() {
             />
           </Link>
 
-          <div className="hidden md:flex items-center gap-8">
+          {/* Desktop links — hard right */}
+          <div className="hidden md:flex items-center gap-8 shrink-0">
             {['about', 'services', 'testimonials'].map((slug) => {
               const link = navLinks.find((l) => l.href === `/${slug}`)!
               return (
