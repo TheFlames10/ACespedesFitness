@@ -18,21 +18,23 @@ export default function Footer() {
   return (
     <footer className="bg-[#141414] border-t border-stone-800">
       <div className="w-full px-6 lg:px-12 py-10">
-        {/* Main row */}
-        <div className="flex items-center justify-between gap-6">
-          {/* Logo — hard left */}
+
+        {/* Mobile: stacked center | Desktop: single row */}
+        <div className="flex flex-col items-center gap-6 md:flex-row md:items-center md:justify-between">
+
+          {/* Logo */}
           <Link href="/" className="group shrink-0">
             <Image
               src="/logo.png"
               alt="ACES Method — Coach Cespedes"
               width={100}
               height={40}
-              className="h-20 w-auto object-contain transition-opacity duration-300 group-hover:opacity-70"
+              className="h-16 w-auto object-contain transition-opacity duration-300 group-hover:opacity-70"
             />
           </Link>
 
-          {/* Nav links — center */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          {/* Nav links */}
+          <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
             {footerLinks.map((link) => (
               <Link
                 key={link.href}
@@ -44,8 +46,8 @@ export default function Footer() {
             ))}
           </div>
 
-          {/* Social + CTA — hard right */}
-          <div className="flex items-center gap-5 shrink-0">
+          {/* Social links */}
+          <div className="flex items-center gap-5">
             {socialLinks.map((link) => (
               <a
                 key={link.label}
@@ -57,21 +59,25 @@ export default function Footer() {
                 {link.label}
               </a>
             ))}
-            <Link
-              href="/contact"
-              className="ml-2 text-[10px] tracking-widest uppercase px-5 py-2.5 bg-[#bd0039] text-white hover:bg-[#a00030] transition-colors duration-200 whitespace-nowrap"
-            >
-              Book a Call
-            </Link>
           </div>
+
+          {/* CTA */}
+          <Link
+            href="/contact"
+            className="text-[10px] tracking-widest uppercase px-5 py-2.5 bg-[#bd0039] text-white hover:bg-[#a00030] transition-colors duration-200 whitespace-nowrap"
+          >
+            Book a Call
+          </Link>
+
         </div>
 
         {/* Bottom line */}
-        <div className="mt-8 pt-6 border-t border-stone-800/60">
-          <p className="text-[10px] text-stone-700 tracking-wide">
+        <div className="mt-8 pt-6 border-t border-stone-800/60 flex flex-col items-center md:items-start">
+          <p className="text-[10px] text-stone-700 tracking-wide text-center md:text-left">
             © {new Date().getFullYear()} Coach Cespedes / ACES Method. All rights reserved.
           </p>
         </div>
+
       </div>
     </footer>
   )
