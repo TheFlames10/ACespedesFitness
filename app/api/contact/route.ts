@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     const goalLabel = goalLabels[goal] ?? goal
 
     const { error } = await resend.emails.send({
-      from: 'ACES Method <onboarding@resend.dev>', // swap to your verified domain when ready
+      from: 'ACES Method <no-reply@coachcespedes.com>',
       to: process.env.CONTACT_EMAIL!,
       replyTo: email,
       subject: `New inquiry from ${name}: ${goalLabel}`,
