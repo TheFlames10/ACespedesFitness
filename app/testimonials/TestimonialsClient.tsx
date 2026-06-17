@@ -1,84 +1,156 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import PageHero from '@/components/PageHero'
-import PremiumButton from '@/components/PremiumButton'
+import { useState } from 'react'
+import Image from 'next/image'
+import { testimonials, type Testimonial } from '@/data/testimonials'
 
-const testimonials = [
-  {
-    name: 'Client Testimonial',
-    result: 'Coming Soon',
-    duration: '',
-    quote: "Real client testimonials will appear here. If you've worked with Coach Cespedes and want to share your story, reach out!",
-  },
-]
+const WORD_COUNT_THRESHOLD = 60
 
-function TestimonialCard({ name, result, duration, quote, index }: {
-  name: string; result: string; duration: string; quote: string; index: number
+function countWords(text: string): number {
+  return text.trim().split(/\s+/).length
+}
+
+function TestimonialEntry({
+  testimonial,
+  index,
+}: {
+  testimonial: Testimonial
+  index: number
 }) {
+  const [expanded, setExpanded] = useState(false)
+  const hasPhotos = !!(testimonial.beforePhoto && testimonial.afterPhoto)
+  const isLong = countWords(testimonial.quote) > WORD_COUNT_THRESHOLD
+
+  // Render newlines as paragraph breaks
+  const paragraphs = testimonial.quote.split('\n\n').filter(Boolean)
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.7, delay: index * 0.08 }}
-      className="bg-white border border-stone-200 p-8 flex flex-col"
-    >
-      <div className="flex gap-3 mb-6">
-        <span className="text-[9px] tracking-[0.35em] uppercase px-3 py-1 bg-stone-100 text-stone-500">
-          {result}
-        </span>
-        {duration && (
-          <span className="text-[9px] tracking-[0.35em] uppercase px-3 py-1 bg-stone-100 text-stone-400">
-            {duration}
-          </span>
+    <article className="py-10 border-t border-neutral-200 first:border-t-0 first:pt-0">
+      {/* Index */}
+      <p className="text-xs tracking-widest text-neutral-400 uppercase mb-3">
+        {String(index + 1).padStart(2, '0')}
+      </p>
+
+      <div
+        className={`grid gap-8 items-start ${
+          hasPhotos ? 'md:grid-cols-2' : 'grid-cols-1'
+        }`}
+      >
+        {/* Left — quote + meta */}
+        <div>
+          {/* Tags */}
+          {testimonial.tags && testimonial.tags.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-4">
+              {testimonial.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="text-[10px] tracking-widest uppercase px-3 py-1 border border-neutral-200 text-neutral-500 rounded-sm"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Quote */}
+          <div className="relative">
+            <div
+              className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                isLong && !expanded ? 'max-h-[7.5em]' : 'max-h-[2000px]'
+              }`}
+            >
+              <div className="font-serif italic text-[15px] leading-relaxed text-neutral-800 space-y-3">
+                {paragraphs.map((p, i) => (
+                  <p key={i}>
+                    {i === 0 && '\u201C'}
+                    {p}
+                    {i === paragraphs.length - 1 && '\u201D'}
+                  </p>
+                ))}
+              </div>
+            </div>
+
+            {/* Fade — only when long and collapsed */}
+            {isLong && !expanded && (
+              <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-white to-transparent pointer-events-none" />
+            )}
+          </div>
+
+          {/* Toggle — only rendered when quote is long enough */}
+          {isLong && (
+            <button
+              onClick={() => setExpanded((prev) => !prev)}
+              className="mt-3 mb-5 text-[10px] tracking-widest uppercase text-[#bd0039] font-medium hover:opacity-70 transition-opacity"
+            >
+              {expanded ? 'Read less ↑' : 'Read more ↓'}
+            </button>
+          )}
+
+          {/* Spacer when no toggle button to keep spacing consistent */}
+          {!isLong && <div className="mb-5" />}
+
+          {/* Client */}
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-full bg-[#bd0039] text-white text-xs font-medium flex items-center justify-center flex-shrink-0 select-none">
+              {testimonial.name[0]}
+            </div>
+            <div>
+              <p className="text-sm font-medium text-neutral-900">
+                {testimonial.name}
+              </p>
+              {testimonial.location && (
+                <p className="text-xs text-neutral-400">{testimonial.location}</p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Right — before/after photos */}
+        {hasPhotos && (
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <div className="relative w-full aspect-[3/4] rounded-md overflow-hidden">
+                <Image
+                  src={testimonial.beforePhoto!}
+                  alt={`${testimonial.name} before`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                />
+              </div>
+              <p className="text-[10px] tracking-widest uppercase text-neutral-400 text-center mt-2">
+                Before
+              </p>
+            </div>
+            <div>
+              <div className="relative w-full aspect-[3/4] rounded-md overflow-hidden">
+                <Image
+                  src={testimonial.afterPhoto!}
+                  alt={`${testimonial.name} after`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                />
+              </div>
+              <p className="text-[10px] tracking-widest uppercase text-neutral-400 text-center mt-2">
+                After
+              </p>
+            </div>
+          </div>
         )}
       </div>
-      <p className="font-display text-xl font-light leading-relaxed text-[#1C1C1E] mb-8 flex-1">
-        &ldquo;{quote}&rdquo;
-      </p>
-      <p className="text-xs tracking-widest uppercase text-stone-400 font-light">{name}</p>
-    </motion.div>
+    </article>
   )
 }
 
 export default function TestimonialsClient() {
   return (
-    <div>
-      <PageHero
-        eyebrow="Client Results"
-        title="Real people. Real results."
-        subtitle="Every transformation starts with a decision to show up. Here's what happens when people do."
-      />
-
-      <section className="py-28 md:py-36">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {testimonials.map((t, i) => (
-              <TestimonialCard key={i} {...t} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 bg-[#1C1C1E]">
-        <div className="max-w-4xl mx-auto px-6 lg:px-10 text-center">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="font-display text-4xl md:text-5xl font-light text-stone-100 mb-6"
-          >
-            Your results could be next.
-          </motion.h2>
-          <p className="text-stone-400 font-light mb-10 text-sm max-w-md mx-auto">
-            Book a free 20-minute call and let&apos;s talk about what&apos;s possible for you.
-          </p>
-          <PremiumButton href="/contact" variant="light">
-            Book a Free Call
-          </PremiumButton>
-        </div>
-      </section>
-    </div>
+    <section className="max-w-4xl mx-auto px-6 py-16">
+      <div>
+        {testimonials.map((t, i) => (
+          <TestimonialEntry key={t.id} testimonial={t} index={i} />
+        ))}
+      </div>
+    </section>
   )
 }

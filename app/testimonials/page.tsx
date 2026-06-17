@@ -1,20 +1,27 @@
 import type { Metadata } from 'next'
-import { SITE_URL } from '@/lib/config'
 import TestimonialsClient from './TestimonialsClient'
+import PageHero from '@/components/PageHero'
 
 export const metadata: Metadata = {
-  title: 'Client Results & Testimonials',
+  title: 'Testimonials | ACES Method',
   description:
-    '94% of Meridian clients reach their primary goal. Read real stories from real people, weight loss, performance gains, marathons, and life-changing habits built to last.',
-  alternates: { canonical: `${SITE_URL}/testimonials` },
+    'Real results from real clients. See what people are saying about training with Coach Angel Cespedes.',
   openGraph: {
-    title: 'Client Results & Testimonials | Meridian Coaching',
+    title: 'Testimonials | ACES Method',
     description:
-      '94% of clients reach their primary goal. Real results, real people, weight loss, performance, and lasting habits.',
-    url: `${SITE_URL}/testimonials`,
+      'Real results from real clients. See what people are saying about training with Coach Angel Cespedes.',
   },
 }
 
 export default function TestimonialsPage() {
-  return <TestimonialsClient />
+  return (
+    <>
+      <PageHero
+        eyebrow="Client Results"
+        title="Real people. Real results."
+        subtitle="Hear directly from the people who've gone through the ACES Method."
+      />
+      <TestimonialsClient />
+    </>
+  )
 }
