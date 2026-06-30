@@ -59,7 +59,7 @@ export default function Navbar() {
           {/* Logo — hard left */}
           <Link href="/" className="flex items-center group shrink-0">
             <Image
-              src="/logo.png"
+              src={isHome ? '/logo.png' : '/logo-dark.png'}
               alt="ACES Method — Coach Cespedes"
               width={120}
               height={48}

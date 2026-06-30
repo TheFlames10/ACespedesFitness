@@ -5,7 +5,7 @@ import { useRef } from 'react'
 import Link from 'next/link'
 
 const stats = [
-  { value: '100+', label: 'Clients Coached' },
+  { value: '50+', label: 'Clients Coached' },
   { value: '3', label: 'Service Options' },
   { value: '1:1', label: 'Personalized Approach' },
 ]
