@@ -3,13 +3,66 @@ export type Testimonial = {
   name: string
   location?: string
   tags?: string[]
-  quote: string
+  /**
+   * Optional. Written testimonials include a quote; video-only entries may omit it.
+   */
+  quote?: string
   beforePhoto?: string
   afterPhoto?: string
+  /**
+   * General photos (not before/after). For video entries, these render in the
+   * right column alongside the embed.
+   */
+  photos?: string[]
+  /**
+   * YouTube video ID (the part after ?v= or /embed/).
+   * Set to an empty string '' to show a "Video coming soon" placeholder.
+   * Leave undefined to show no video section at all.
+   */
   youtubeId?: string
 }
 
 export const testimonials: Testimonial[] = [
+  // ─── Video testimonials ──────────────────────────────────────────────────
+  {
+    id: 'jay-wendi',
+    name: 'Jay & Wendi',
+    photos: [
+      '/testimonials/jay-wendi-1.jpg',
+      '/testimonials/jay-wendi-2.jpg',
+    ],
+    youtubeId: 'MkcJvCs4idc',
+  },
+  {
+    id: 'laura-cornejo',
+    name: 'Laura Cornejo',
+    photos: ['/testimonials/laura-cornejo-1.jpg'],
+    youtubeId: '6HnOgEuPP00',
+  },
+  {
+    id: 'christian-arriaga',
+    name: 'Christian Arriaga',
+    photos: ['/testimonials/christian-arriaga-1.jpg'],
+    youtubeId: 'J9RscBcPjjE',
+  },
+  {
+    id: 'andrew-rocha',
+    name: 'Andrew Rocha',
+    youtubeId: '1gWBzts_9Xk',
+  },
+  {
+    id: 'chyngyz-eshenaliev',
+    name: 'Chyngyz Eshenaliev',
+    youtubeId: 'yJbOw48GS1U',
+  },
+  {
+    id: 'noah-loul',
+    name: 'Noah Loul',
+    photos: ['/testimonials/noah-loul-1.jpg'],
+    youtubeId: 'dUcRCNXFVc8',
+  },
+
+  // ─── Written testimonials ────────────────────────────────────────────────
   {
     id: 'cristina-l',
     name: 'Cristina L.',
@@ -93,8 +146,7 @@ export const testimonials: Testimonial[] = [
   {
     id: 'client-great-to-work-with',
     name: 'ACES Method Client',
-    quote:
-      "You've been great to work with. Thank you for pushing me!",
+    quote: "You've been great to work with. Thank you for pushing me!",
   },
   {
     id: 'client-205',
