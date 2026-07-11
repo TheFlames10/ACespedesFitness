@@ -1,16 +1,15 @@
 import type { Metadata } from 'next'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, SITE_NAME } from '@/lib/config'
 import ContactClient from './ContactClient'
 
 export const metadata: Metadata = {
-  title: 'Book a Free Discovery Call',
+  title: 'Work With Me',
   description:
-    'Ready to start? Book a free 30-minute discovery call or send a message. No pressure, just a conversation about your goals and how Meridian can help you get there.',
+    "Ready to start? Fill out a quick form and I'll be in touch to talk through your goals and how coaching can help you get there.",
   alternates: { canonical: `${SITE_URL}/contact` },
   openGraph: {
-    title: 'Book a Free Discovery Call | Meridian Coaching',
-    description:
-      'Book a free 30-minute call or send a message. No pressure, just a conversation about your goals.',
+    title: `Work With Me | ${SITE_NAME}`,
+    description: "Fill out a quick form and I'll be in touch to talk through your goals.",
     url: `${SITE_URL}/contact`,
   },
 }
