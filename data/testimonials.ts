@@ -61,6 +61,11 @@ export const testimonials: Testimonial[] = [
     photos: ['/testimonials/noah-loul-1.jpg'],
     youtubeId: 'dUcRCNXFVc8',
   },
+  {
+    id: 'cristina-lopez',
+    name: 'Cristina Lopez',
+    youtubeId: 'XExM3_qCo_Q',
+  },
 
   // ─── Written testimonials ────────────────────────────────────────────────
   {
@@ -97,6 +102,12 @@ export const testimonials: Testimonial[] = [
     tags: ['200 → 173 lbs', 'Goal reached'],
     quote:
       "I told Angel yesterday but wanted to share with y'all because I am so freaking hyped. I stepped on the scale yesterday and I officially reached my goal weight that I set back in August! I started this journey in August at almost 200 lbs and as of today I am at 173! My goal was 175 by end of 2025, lol, I was a couple days off but it has been reached!",
+  },
+  {
+    id: 'gabby-s',
+    name: 'Gabby S.',
+    quote:
+      "I've had such a great experience with personal training with Angel. From the beginning, I always felt supported and encouraged, while still being pushed outside of my comfort zone. The workouts have helped me get stronger, build confidence, and realize that I'm capable of more than I thought. I've also learned a lot about proper form and how to challenge myself in a way that feels right for me. I really appreciate the motivation, patience, and accountability throughout the process. It's been such a positive experience, and I would definitely recommend personal training to anyone looking to become stronger and more confident.",
   },
   {
     id: 'joanna-f',
