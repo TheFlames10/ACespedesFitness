@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { SITE_URL } from '@/lib/config'
+import { SITE_URL, OG_IMAGE } from '@/lib/config'
 import ServicesClient from './ServicesClient'
 
 export const metadata: Metadata = {
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     description:
       '1:1 Elite Coaching, Group Accelerator, and the one-time Fitness Audit & Blueprint. Choose the level that fits your life.',
     url: `${SITE_URL}/services`,
+    images: [OG_IMAGE],
   },
 }
 

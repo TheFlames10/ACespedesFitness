@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '@/lib/config'
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, OG_IMAGE } from '@/lib/config'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -44,20 +44,13 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: `${SITE_NAME} | Elite Fitness & Performance Coaching`,
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: `${SITE_NAME} | Elite Fitness & Performance Coaching`,
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${SITE_NAME} | Elite Fitness & Performance Coaching`,
     description: SITE_DESCRIPTION,
-    images: ['/og-image.jpg'],
+    images: [OG_IMAGE.url],
     creator: '@angel_cespedesfit',
   },
   alternates: {

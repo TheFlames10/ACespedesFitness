@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { SITE_URL, SITE_NAME } from '@/lib/config'
+import { SITE_URL, SITE_NAME, OG_IMAGE } from '@/lib/config'
 import ContactClient from './ContactClient'
 
 export const metadata: Metadata = {
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     title: `Work With Me | ${SITE_NAME}`,
     description: "Fill out a quick form and I'll be in touch to talk through your goals.",
     url: `${SITE_URL}/contact`,
+    images: [OG_IMAGE],
   },
 }
 
