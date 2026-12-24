@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     'nutrition coaching',
     'weight loss coach',
     'strength training coach',
-    'Los Angeles personal trainer',
+    'Santa Clarita personal trainer',
     'online fitness coach',
     '1-on-1 coaching',
   ],
@@ -71,18 +71,11 @@ export default function RootLayout({
     name: SITE_NAME,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
-    telephone: '+15550000000',
-    email: 'hello@meridiancoaching.com',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Los Angeles',
+      addressLocality: 'Santa Clarita',
       addressRegion: 'CA',
       addressCountry: 'US',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 34.0522,
-      longitude: -118.2437,
     },
     openingHoursSpecification: [
       {
@@ -93,11 +86,6 @@ export default function RootLayout({
       },
     ],
     priceRange: '$$',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '200',
-    },
     sameAs: [
       'https://www.instagram.com/angel_cespedesfit',
       'https://www.tiktok.com/@angel_cespedesfitness',
